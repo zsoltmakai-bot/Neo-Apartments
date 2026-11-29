@@ -1,0 +1,133 @@
+
+@import "tailwindcss";
+
+:root {
+  --background: #111111;
+  --foreground: #F1F6FF;
+
+  --primary: #89BEFF;
+  --primary-hover: #D7B68E;
+
+  --surface: #1C1917;
+  --surface-hover: #2B2421;
+
+  --text-primary: #F1F6FF;
+  --text-secondary: #BCD1E9;
+  --text-muted: #9A8D80;
+
+  --border: #2F4057;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--background);
+}
+
+.neo-site {
+  --panel: #1c1c1e;
+  --panel-radius: 26px;
+  background: #000; color: #f5f5f7; min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.neo-site section { scroll-margin-top: 100px; }
+.neo-island {
+  position: sticky; top: 16px; z-index: 50; margin: 0 auto;
+  width: min(860px, calc(100% - 40px)); height: 66px;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 0 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,.38);
+  background: linear-gradient(150deg,rgba(92,102,117,.77),rgba(19,20,25,.96) 54%,rgba(52,57,67,.88));
+  box-shadow: inset 0 1px 1px #ffffff52,inset 0 -2px 6px #c4dfff18,0 8px 28px #0006;
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .neo-island { background: linear-gradient(158deg,#b5c4d143,#1011159c 46%,#34445752);
+    backdrop-filter: blur(23px) saturate(155%); -webkit-backdrop-filter: blur(23px) saturate(155%); }
+}
+.neo-brand { flex: none; display:grid; place-items:center; }
+.neo-brand img { height: 42px; width: auto; max-width: 140px; object-fit: contain; }
+.neo-island nav { display:flex; align-items:center; gap:3px; min-width:0; }
+.neo-island nav a { padding: 12px 14px; color:white; font-size:15px; font-weight:550; border-radius:999px; white-space:nowrap; }
+.neo-island nav a:hover,.neo-book-link { background:#ffffff18; }
+.neo-site :focus-visible { outline:2px solid #8cc9ff; outline-offset:3px; }
+.neo-site #home { margin-top:-66px; padding-top:78px; min-height: max(640px,85svh); }
+.neo-shade { background:linear-gradient(90deg,#05090fcb,#07101855 58%,transparent),linear-gradient(0deg,#0009,transparent 30%); }
+.neo-site #home h1 { letter-spacing:-.067em; }
+.neo-site #home a,.neo-book-action { background:#f4f4f6; border:0; color:#101014; font-size:15px; text-transform:none; letter-spacing:0; font-weight:600; border-radius:999px; padding:14px 24px; }
+.neo-site #services { padding-block:72px; }
+.neo-site #services .grid { margin-top:30px; }
+.neo-site #services .grid > div,.neo-site #properties article,.neo-site #contact form {
+  border:1px solid #ffffff14; background:var(--panel); border-radius:var(--panel-radius);
+}
+.neo-site #properties,.neo-site #contact,.neo-site footer {background:#000;border-color:#ffffff1c;}
+.neo-site #contact form {padding:clamp(18px,4vw,36px);}
+.neo-site #contact input,.neo-site #contact textarea {border-radius:14px;border-color:#ffffff25;background:#29292c;}
+.neo-site #contact button {border-radius:999px;}
+.neo-booking { max-width: calc(80rem - 32px); margin:0 auto; padding:32px; display:flex; align-items:center; justify-content:space-between; gap:20px; border-radius:var(--panel-radius); background:var(--panel); }
+.neo-booking h2 {font-size:clamp(24px,3vw,38px);font-weight:600;letter-spacing:-.04em;}
+.neo-booking p {color:#bbbcc2; margin-top:6px;}
+@media(max-width:700px) {
+  .neo-island {top:8px;width:calc(100% - 16px);height:auto;min-height:82px;flex-direction:column;gap:0;padding:6px 7px;border-radius:26px;}
+  .neo-brand {align-self:flex-start;margin-left:10px;} .neo-brand img {height:32px;}
+  .neo-island nav {width:100%;justify-content:space-around;} .neo-island nav a {padding:9px 4px;font-size:clamp(11px,3vw,14px);}
+  .neo-site #home {margin-top:-82px;padding-top:100px;}
+  .neo-booking {margin-inline:16px;align-items:flex-start;flex-direction:column;}
+}
+
+.neo-island {
+  background:linear-gradient(155deg,#29292c,#111114 58%,#202024);
+  border-color:#ffffff29;
+  box-shadow:inset 0 1px 1px #ffffff32,inset 0 -1px 2px #ffffff0d,0 8px 26px #0008;
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .neo-island {
+    background:linear-gradient(155deg,rgba(37,37,40,.88),rgba(11,11,13,.87) 58%,rgba(27,27,30,.85));
+    backdrop-filter:blur(24px) saturate(115%); -webkit-backdrop-filter:blur(24px) saturate(115%);
+  }
+}
+.neo-island nav a:hover,.neo-book-link {background:#ffffff0f;}
+.neo-site #services .grid {display:block;overflow:hidden;padding:0 26px;background:#1c1c1e;border-radius:26px;}
+.neo-site #services .grid > div {padding:24px 0;border:0;border-radius:0;background:transparent;}
+.neo-site #services .grid > div + div {border-top:1px solid #38383a;}
+.neo-site #services h3 {color:#f5f5f7;font-weight:600;}
+.neo-site #services .grid p {margin-top:5px;color:#aeaeb2;}
+.neo-site {--neo-cyan:#00d9ff;}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .neo-island {background:linear-gradient(155deg,rgba(37,37,40,.72),rgba(11,11,13,.71) 58%,rgba(27,27,30,.69));}
+}
+.neo-brand img,.neo-site footer img {filter:hue-rotate(-33deg) saturate(1.18) drop-shadow(0 0 2px #00d9ff28);}
+.neo-site #home .h-1 {background:var(--neo-cyan);box-shadow:0 0 7px #00d9ff55;}
+.neo-site #home .mb-7,.neo-site section p.uppercase,.neo-site .neo-island nav a:hover {color:var(--neo-cyan);}
+.neo-site :focus-visible {outline-color:var(--neo-cyan);}
+.neo-island {border:0;box-shadow:0 8px 26px #0006;}
+.neo-site #home .h-1 {background:#aaa;box-shadow:none;}
+.neo-site #home .mb-7,.neo-site section p.uppercase,.neo-site #properties p.italic {color:#bdbdc2;}
+.neo-site .neo-island nav a:hover {color:white;background:#39393c;}
+.neo-site :focus-visible {outline-color:#eee;}
+.neo-site #home a,.neo-site .neo-book-action,.neo-site button {background:#303033;color:#f5f5f7;border-color:transparent;}
+.neo-site #home a:hover,.neo-site .neo-book-action:hover,.neo-site button:hover {background:#414145;color:white;}
+.neo-site footer a:hover {color:white;}
+.neo-site article p,.neo-site article summary {color:#d1d1d6;}
+.neo-site article {border-color:#ffffff14;}
