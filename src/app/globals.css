@@ -108,9 +108,6 @@ button {
   }
 }
 .neo-island nav a:hover,.neo-book-link {background:#ffffff0f;}
-.neo-site #services .grid {display:block;overflow:hidden;padding:0 26px;background:#1c1c1e;border-radius:26px;}
-.neo-site #services .grid > div {padding:24px 0;border:0;border-radius:0;background:transparent;}
-.neo-site #services .grid > div + div {border-top:1px solid #38383a;}
 .neo-site #services h3 {color:#f5f5f7;font-weight:600;}
 .neo-site #services .grid p {margin-top:5px;color:#aeaeb2;}
 .neo-site {--neo-cyan:#00d9ff;}
@@ -131,3 +128,47 @@ button {
 .neo-site footer a:hover {color:white;}
 .neo-site article p,.neo-site article summary {color:#d1d1d6;}
 .neo-site article {border-color:#ffffff14;}
+
+.admin-login {
+  --ink: #f5f5f7;
+  --muted: #bcbcc3;
+  --glass: rgb(32 32 35 / 82%);
+  --wash: rgb(255 255 255 / 7%);
+  --edge: rgb(255 255 255 / 18%);
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 28px 16px;
+  color-scheme: dark;
+  background: #000;
+  color: var(--ink);
+}
+[data-theme=light] .admin-login {
+  color-scheme: light;
+  background: #f2f2f7;
+  --ink: #171719;
+  --muted: #56565e;
+  --glass: rgb(255 255 255 / 46%);
+  --wash: rgb(110 110 120 / 9%);
+  --edge: rgb(80 80 90 / 18%);
+}
+.login-card {
+  width: min(100%, 27rem);
+  padding: clamp(26px, 5vw, 46px);
+  border-radius: 32px;
+  background: radial-gradient(ellipse at 18% -60%, #ffffff40, transparent 62%), var(--glass);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: inset 1px 2px 3px -2px #ffffffa8, inset -1px -2px 4px -3px var(--edge), 0 14px 36px -20px #0007;
+}
+.login-logo {width: 190px; height: auto;}
+.login-card .light-logo, [data-theme=light] .login-card .dark-logo {display:none}
+[data-theme=light] .login-card .light-logo {display:block}
+.login-caption,.login-return {text-align:center;color:var(--muted);font-size:.9rem;margin-top:.6rem}
+.login-return {display:block;margin-top:1.5rem}
+.login-label {display:block;margin-bottom:.45rem;font-size:.9rem}
+.login-input,.login-submit {width:100%;padding:.8rem 1rem;background:var(--wash);color:var(--ink)}
+.login-input {border-radius:14px;border:1px solid var(--edge)}
+.login-submit {border-radius:999px;font-weight:600;box-shadow:inset 0 1px 2px var(--edge)}
+.login-submit:disabled {opacity:.6}
+.admin-login :focus-visible {outline:2px solid currentColor;outline-offset:3px}

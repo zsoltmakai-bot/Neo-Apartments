@@ -1,6 +1,5 @@
 import { StaySearch, StayPortfolio } from "./stay-portfolio";
 import { ContactForm } from "./contact-form";
-import { PropertyGallery } from "./property-gallery";
 import Image from "next/image";
 import { siteImageSrc, type ImageSlot, type SiteContent } from "@/lib/site-content";
 
@@ -114,7 +113,6 @@ export function Website({
             {copy.properties.note}
           </p>
           <StayPortfolio />
-          <PropertyGallery />
         </div>
       </section>
 

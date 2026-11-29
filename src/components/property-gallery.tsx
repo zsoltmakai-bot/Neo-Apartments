@@ -27,5 +27,9 @@ export function PropertyGallery() {
     return () => { active = false; };
   },[retry]);
   if(error) return <button type="button" className="mt-5 underline" onClick={() => setRetry(retry+1)}>Reload properties</button>;
-  return <div className="mt-8 grid items-start gap-5 md:grid-cols-2 lg:grid-cols-3">{rows.map(row => <PropertyCard key={row.id} data={row.data} urls={urls} />)}</div>;
+  return <>{rows.map(row => (
+    <div className="uploaded-stay" key={row.id} data-capacity={row.data.fields.Guests}>
+      <PropertyCard data={row.data} urls={urls} />
+    </div>
+  ))}</>;
 }

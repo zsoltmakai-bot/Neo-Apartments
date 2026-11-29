@@ -52,52 +52,52 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#0b1019] px-5 text-[#f3e7d8]">
-      <div className="w-full max-w-md border border-[#65a8ff]/20 bg-[#131e30] p-8 shadow-2xl sm:p-12">
+    <main className="admin-login">
+      <div className="login-card">
         <div className="mb-10 flex justify-center">
-          <Image
+          <a href="/" aria-label="Neo Apartments home"><Image
             src="/neo-logo.png"
             alt="Neo Apartments"
             width={320}
             height={240}
-            className="h-44 w-auto object-contain"
+            className="login-logo dark-logo"
             priority
-          />
+          /><Image src="/neo-logo-light.svg" width={320} height={110} alt="Neo Apartments" className="login-logo light-logo" /></a>
         </div>
 
         <h1 className="text-center font-sans text-3xl">
           Administration
         </h1>
-        <p className="mt-3 text-center text-sm text-[#a99e90]">
+        <p className="login-caption">
           Sign in to manage your website.
         </p>
 
         <form onSubmit={handleLogin} className="mt-10 space-y-6">
           <div>
-            <label className="mb-2 block text-xs uppercase tracking-widest text-[#65a8ff]">
+            <label htmlFor="login-email" className="login-label">
               Email
             </label>
             <input
-              type="email"
+              id="login-email" type="email"
               required
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full border border-[#65a8ff]/25 bg-[#0b1019] px-4 py-3 text-white outline-none focus:border-[#65a8ff]"
+              className="login-input"
             />
           </div>
 
           <div>
-            <label className="mb-2 block text-xs uppercase tracking-widest text-[#65a8ff]">
+            <label htmlFor="login-password" className="login-label">
               Password
             </label>
             <input
-              type="password"
+              id="login-password" type="password"
               required
               autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full border border-[#65a8ff]/25 bg-[#0b1019] px-4 py-3 text-white outline-none focus:border-[#65a8ff]"
+              className="login-input"
             />
           </div>
 
@@ -110,7 +110,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#65a8ff] px-5 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-black transition hover:bg-[#edcda5] disabled:opacity-50"
+            className="login-submit"
           >
             {loading ? "Signing In..." : "Sign In"}
           </button>
@@ -118,7 +118,7 @@ export default function AdminLoginPage() {
 
         <a
           href="/"
-          className="mt-9 block text-center text-xs text-[#a99e90] hover:text-[#65a8ff]"
+          className="login-return"
         >
           Return to Website
         </a>
